@@ -1,0 +1,615 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%    一、紙張
+%%%%%%%%%%%%%%%%%%%%%%%%
+    \documentclass{article}
+    
+    \usepackage
+    [a4paper,
+    left=2cm,
+    right=2cm,
+    top=2cm,
+    bottom=2cm]
+    {geometry}
+    
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%              end
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%    二、文字
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+    % 普通文字，字體大小
+        \usepackage[fontsize=14pt]{fontsize}
+    
+    % 普通文字，行距
+        \usepackage[onehalfspacing]{setspace}
+    
+    % 段落間距  (begin doc 才設定)
+        \usepackage{parskip}
+
+
+    % 使用中文    
+        \usepackage{CJKutf8}
+    
+    % 首行縮排
+        \usepackage{indentfirst}
+
+    % 輸入程式碼格式
+        \usepackage{listings}
+        \usepackage{xcolor}
+        \usepackage{color}
+        \usepackage{caption}
+        \captionsetup[lstlisting]{labelformat=empty, labelsep=none}
+        % \captionsetup[table]{labelformat=empty}
+
+        
+        % 定義 VSCode 深色主題的顏色
+        \definecolor{vscode-bg}{RGB}{30, 30, 30}        % VSCode 背景色
+        \definecolor{vscode-text}{RGB}{212, 212, 212}   % 一般文字
+        \definecolor{vscode-comment}{RGB}{106, 153, 85} % 註解 (綠色)
+        \definecolor{vscode-keyword}{RGB}{86, 156, 214} % 關鍵字 (藍色)
+        \definecolor{vscode-string}{RGB}{206, 145, 120} % 字串 (橘色)
+        \definecolor{vscode-number}{RGB}{181, 206, 168} % 數字 (淺綠)
+        \definecolor{vscode-function}{RGB}{220, 220, 170} % 函數 (黃色)
+        \definecolor{vscode-purple}{RGB}{197, 134, 192}  % 紫色關鍵字
+        
+        % VSCode 風格的程式碼樣式
+        \lstdefinestyle{vscode}{
+            backgroundcolor=\color{vscode-bg},
+            commentstyle=\color{vscode-comment}\itshape,
+            keywordstyle=\color{vscode-keyword}\bfseries,
+            numberstyle=\tiny\color{gray},
+            stringstyle=\color{vscode-string},
+            basicstyle=\color{vscode-text}\ttfamily\small,
+            identifierstyle=\color{vscode-text},
+            breakatwhitespace=false,
+            breaklines=true,
+            captionpos=b,
+            keepspaces=true,
+            numbers=left,
+            numbersep=4pt,        % 行號與程式碼內容之間距離
+            xleftmargin=10pt,     % 整個程式區塊相對左邊界的縮排
+            xrightmargin=0pt,
+            showspaces=false,
+            showstringspaces=false,
+            showtabs=false,
+            tabsize=4,
+            frame=single,
+            frameround=tttt,
+            framexleftmargin=3mm,
+            framexrightmargin=3mm,
+            framextopmargin=1mm,
+            framexbottommargin=1mm,
+            rulecolor=\color{gray!30},
+            xleftmargin=3mm,
+            xrightmargin=3mm
+        }
+        
+        % 設定 Python 的額外關鍵字顏色
+        \lstdefinestyle{vscode-python}{
+            style=vscode,
+            language=Python,
+            morekeywords={torch, nn, transforms, import, from, as, def, class, self, return},
+            keywordstyle=\color{vscode-keyword}\bfseries,
+            emphstyle=\color{vscode-purple}\bfseries,
+            emph={True, False, None, __init__, super}
+        }
+        
+        \lstset{style=vscode-python}
+
+    
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%               end
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%    三、圖片
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+    %%%%    啟用圖片功能
+    \usepackage{graphicx}
+
+    %%%%    設定圖片路徑
+    \graphicspath{ {./images/} }
+
+    %%%%    設定圖片定位
+    \usepackage{float}
+
+    %%%%    把Figure變成"圖"
+    \renewcommand{\figurename}{圖}
+
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%              end
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%     四、目錄
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+    \usepackage{titletoc}
+    
+    
+    \usepackage{hyperref}
+    
+    
+    %%%%    英文換成中文
+    \renewcommand{\contentsname}{\centering 目錄}
+    \renewcommand{\listfigurename}{\centering 圖目錄}
+    \renewcommand{\listtablename}{\centering 表目錄}
+    
+    
+    %%%%    目錄顯示時，數字前面要有文字
+    % \newcommand{\loflabel}{圖}
+    % \newcommand{\lotlabel}{表}
+    
+    \renewcommand{\numberline}[1]{\loflabel~#1\hspace*{1em}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%              end
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%%   五、開始文件&設定
+%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% 開始文件
+    \begin{document}
+
+
+% 開始中文區
+%   bkai，繁體，標楷體
+%   bsmi，繁體，新細明體
+
+    \begin{CJK*}{UTF8}{bkai}
+
+% 首行縮排距離
+    \setlength\parindent{28pt}
+
+% 段落後間距
+    \setlength\parskip{14pt}
+
+% 目錄顯示層次
+    \setcounter{tocdepth}{2}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%                 end
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%%      六、內文
+%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%    【封面】
+
+%%%%    第一頁不編號
+\pagenumbering{gobble}
+
+
+
+\begin{center}%
+
+% \vspace*
+%  Vertical space  垂直空間
+
+
+\vspace*{1cm}%
+
+
+{  \fontsize{40}{5} 
+國立成功大學}
+
+\vspace*{1cm}%
+
+{  \fontsize{40}{5} 
+資訊工程學系軟體設計報告}
+
+\vspace*{2cm}%
+
+{ \fontsize{30}{30}  期中報告 \\} 
+\vspace{0.3cm}
+{\fontsize{150}{30}\selectfont Code Smell}
+
+\vspace*{5cm}%
+
+% {  \fontsize{25}{30}  
+% 指導教授：？？？
+% \hspace{0.5cm} 
+% 教授}
+
+%  \hspace{Xcm}
+%  horizontal space  垂直空間
+
+
+\vspace*{1.5cm}%
+
+{  \Large 學生：P76141348 許芷沂}
+
+\vspace*{2cm}%
+
+% {  \fontsize{20}{30}  中　華　民　國　一　百　一　十　一　年　？　月}
+
+\vspace*{2cm}%
+
+\end{center}%
+
+
+%%%%   換頁
+\pagebreak
+
+
+%%%%    【目錄區】
+
+%%%%   顯示，目錄
+\tableofcontents
+
+%%%%   顯示，圖目錄
+% \listoffigures
+
+%%%%   顯示，表目錄
+% \listoftables
+
+
+%%%%   換頁
+\pagebreak
+
+
+%%%%   第二頁開始編碼
+\pagenumbering{arabic}
+
+
+%%%%    【內文開始】
+
+
+%%%%    因為內建沒有中文數字順序
+%%%%    所以用*取消自動編號,自己加上數字
+
+\section{Long Method}
+
+\begin{lstlisting}[language=Python, caption=Long Method]
+def perform_inference(self, processed_inputs: Dict[str, Any]) -> Dict[str, Any]:
+    rgb_ok = hasattr(self, 'rgb_img_') and self.rgb_img_ is not None
+    depth_ok = hasattr(self, 'depth_img_') and self.depth_img_ is not None
+    if rgb_ok:
+        try:
+            rgb_shape = self.rgb_img_.shape
+            rgb_ok = len(rgb_shape) == 3 and rgb_shape[0] > 0 and rgb_shape[1] > 0
+        except:
+            rgb_ok = False
+    if depth_ok:
+        try:
+            depth_shape = self.depth_img_.shape
+            depth_ok = len(depth_shape) == 2 and depth_shape[0] > 0 and depth_shape[1] > 0
+        except:
+            depth_ok = False
+    self.input_rgb = self.rgb_img_.copy()
+    self.input_depth = self.depth_img_.copy()
+    self.input_depth[self.input_depth > 1] = 1
+    cropped_rgb = self.crop_image(self.input_rgb, self.CROP_PARAMS) if rgb_ok else None
+    self.results = self.model(cropped_rgb, conf=0.2, task='obb', single_cls=True)
+    # ... (省略超過 100 行的影像處理與座標轉換邏輯)
+\end{lstlisting}
+
+\par在\;yolov10obb\_node.py\;中的\;perform\_inference\;方法過長，包含超過\;150\;行程式碼，涵蓋影像驗證、裁切、模型推論、座標轉換、遮罩處理等多項功能，違反單一職責原則，不易理解與維護。應使用\;Extract Method\;重構，將不同功能拆分為獨立方法，如\;validate\_sensor\_data、process\_detection\_results、compute\_object\_pose\;等，以提升程式碼可讀性與重用性。
+
+\section{Literal Constants}
+
+\begin{lstlisting}[language=Python, caption=Literal Constants]
+# yolov10obb_node.py
+self.results = self.model(cropped_rgb, conf=0.2, task='obb', single_cls=True)
+
+# tm12_amm.py
+self.depth_image /= 1000.0
+
+# ros2_inference_base_node.py
+self.timer = self.create_timer(1.0, self.timer_callback, callback_group=self.Reentrant_cb_group)
+\end{lstlisting}
+
+\par程式碼中直接使用數值常數，如\;0.2\;（信心度閾值）、1000.0\;（深度單位轉換）、1.0\;（計時器間隔），缺乏語意說明，降低可讀性與可維護性。應將這些魔術數字定義為有意義的常數，例如\;CONFIDENCE\_THRESHOLD = 0.2、DEPTH\_SCALE = 1000.0、TIMER\_PERIOD = 1.0，並集中管理以便後續調整。
+
+\section{Duplicated Code}
+
+\begin{lstlisting}[language=Python, caption=Duplicated Code]
+# yolov10obb_node.py - perform_inference
+if rgb_ok:
+    try:
+        rgb_shape = self.rgb_img_.shape
+        rgb_ok = len(rgb_shape) == 3 and rgb_shape[0] > 0 and rgb_shape[1] > 0
+    except:
+        rgb_ok = False
+if depth_ok:
+    try:
+        depth_shape = self.depth_img_.shape
+        depth_ok = len(depth_shape) == 2 and depth_shape[0] > 0 and depth_shape[1] > 0
+    except:
+        depth_ok = False
+
+# mock_node.py - perform_inference
+if rgb_ok:
+    try:
+        rgb_shape = self.rgb_img_.shape
+        rgb_ok = len(rgb_shape) == 3 and rgb_shape[0] > 0 and rgb_shape[1] > 0
+    except:
+        rgb_ok = False
+if depth_ok:
+    try:
+        depth_shape = self.depth_img_.shape
+        depth_ok = len(depth_shape) == 2 and depth_shape[0] > 0 and depth_shape[1] > 0
+    except:
+        depth_ok = False
+\end{lstlisting}
+
+\par影像資料驗證邏輯在\;yolov10obb\_node.py\;與\;mock\_node.py\;中重複出現，造成程式碼冗餘。應將驗證邏輯抽取至基礎類別\;ROS2InferenceServiceNodeV2\;中，建立\;validate\_image\_data\;方法，讓所有子類別共用，減少重複程式碼並確保一致性。
+
+\section{Large Class}
+
+\begin{lstlisting}[language=Python, caption=Large Class]
+class TM12AMMNode(Node):
+    """TM12 AMM 主節點 - 包含過多職責"""
+    
+    def __init__(self, name: str = 'tm12_amm'):
+        # 初始化機器人控制
+        # 初始化夾爪控制
+        # 初始化相機訂閱
+        # 初始化手動控制
+        # 初始化標定功能
+        # 初始化AI推理
+        # 設定Action Server
+        # ... 共 1285 行程式碼
+    
+    def _setup_callback_groups(self): ...
+    def _setup_parameters(self): ...
+    def _setup_data_storage(self): ...
+    def _setup_components(self): ...
+    def _setup_ros_interfaces(self): ...
+    # ... 30+ 個方法
+\end{lstlisting}
+
+\par\;TM12AMMNode\;類別承擔過多職責，包含機器人運動控制、夾爪控制、相機處理、手動控制、標定、AI推理等功能，程式碼超過\;1200\;行，違反單一職責原則。應將不同功能模組化，例如將標定功能獨立為\;CalibrationModule、AI推理為\;AIInferenceModule，降低類別複雜度。
+
+\section{Data Clumps}
+
+\begin{lstlisting}[language=Python, caption=Data Clumps]
+# tm12_amm.py - RobotPose class
+def compute_object_pose_in_base(gripper_pose: List[float],
+                              object_pose_in_camera: List[float],
+                              T_cam2gripper: np.ndarray,
+                              T_cam2gripper_offset: np.ndarray) -> List[float]:
+
+# tm12_amm.py - move_to_pose method
+def move_to_pose(self, pose: List[float], motion_type: MotionType = MotionType.PTP_T,
+                 velocity: float = 1.5, acc_time: float = 1.0,
+                 blend_percentage: int = 0, fine_goal: bool = True):
+
+# tm12_amm.py - RobotConfig
+home_joint_pose: List[float] = None
+\end{lstlisting}
+
+\par程式碼中多處使用\;List[float]\;來表示機器人姿態（包含\;x, y, z, rx, ry, rz\;六個數值），這種原始型別的群組資料重複出現，缺乏型別安全與語意表達。雖然已有\;RobotPose\;類別，但許多方法仍直接使用\;List[float]。應統一使用\;RobotPose\;物件，避免原始型別迷戀，提升程式碼可讀性與型別安全性。
+
+\section{Long Parameter List}
+
+\begin{lstlisting}[language=Python, caption=Long Parameter List]
+# tm12_amm.py - move_to_pose
+def move_to_pose(self, pose: List[float], motion_type: MotionType = MotionType.PTP_T,
+                 velocity: float = 1.5, acc_time: float = 1.0,
+                 blend_percentage: int = 0, fine_goal: bool = True):
+    request = SetPositions.Request()
+    request.motion_type = motion_type.value
+    request.positions = self._range_check(motion_type, pose)
+    request.velocity = min(velocity, self.config.velocity_max)
+    request.acc_time = max(acc_time, self.config.acc_time_min)
+    request.blend_percentage = min(100, max(0, blend_percentage))
+    request.fine_goal = fine_goal
+
+# tm12_amm.py - GripperController
+def set_gripper_state(self, position: int = 0, speed: int = 255,
+                     force: int = 255, wait_time: int = 0):
+\end{lstlisting}
+
+\par方法\;move\_to\_pose\;與\;set\_gripper\_state\;包含過多參數（5-6個），增加呼叫複雜度與錯誤風險。應將相關參數封裝為設定物件，例如建立\;MotionConfig\;與\;GripperConfig\;類別，使方法簽章更簡潔，並提升參數的內聚性與可維護性。
+
+\section{Unsuitable Naming}
+
+\begin{lstlisting}[language=Python, caption=Unsuitable Naming]
+# tm12_amm.py
+def _get_rotation_from_tm12(self, rx: float, ry: float, rz: float) -> np.ndarray:
+    """從TM12機器人的歐拉角轉換為旋轉矩陣"""
+    # ... 實際執行複雜的座標系轉換
+    Rz = np.array([[np.cos(rz), -np.sin(rz), 0],
+                   [np.sin(rz), np.cos(rz), 0],
+                   [0, 0, 1]])
+    Ry = np.array([[np.cos(ry), 0, np.sin(ry)],
+                   [0, 1, 0],
+                   [-np.sin(ry), 0, np.cos(ry)]])
+    Rx = np.array([[1, 0, 0],
+                   [0, np.cos(rx), -np.sin(rx)],
+                   [0, np.sin(rx), np.cos(rx)]])
+    R = Rz @ Ry @ Rx
+\end{lstlisting}
+
+\par方法名稱\;\_get\_rotation\_from\_tm12\;過於簡略，未能清楚表達其執行的座標系轉換順序（ZYX）與用途。建議重新命名為\;convert\_tm12\_euler\_to\_rotation\_matrix\_zyx\;或\;transform\_tm12\_pose\_to\_matrix，明確說明轉換的方向與座標系約定，提升程式碼可讀性。
+
+\section{Shotgun Surgery}
+
+\begin{lstlisting}[language=Python, caption=Shotgun Surgery]
+# ros2_inference_base_node.py
+self.realsense_rgb_subscription = self.create_subscription(
+    Image,
+    "arm/camera/realsense_camera/color/image_raw",
+    self.realsense_rgb_callback,
+    10,
+    callback_group=self.Reentrant_cb_group
+)
+
+# tm12_amm.py
+self.create_subscription(
+    Image, "arm/camera/realsense_camera/color/image_raw",
+    self._rgb_callback, 10, callback_group=self.reentrant_cb_group
+)
+\end{lstlisting}
+
+\par相機的\;topic\;名稱（如\;"arm/camera/realsense\_camera/color/image\_raw"）硬編碼於多個檔案中，若需要修改\;topic\;名稱或相機配置，必須同步修改多處程式碼，容易遺漏造成錯誤。應將\;topic\;名稱集中定義於設定檔或常數類別，所有節點從統一來源讀取，降低散彈式修改的風險。
+
+\section{Lack of Comments}
+
+\begin{lstlisting}[language=Python, caption=Lack of Comments]
+# yolov10obb_node.py
+r_p = r * pi / 180
+if w > h:
+    r_p = r_p + pi / 2
+else:
+    pass
+if r_p> pi / 2*3:
+    r_p -= pi
+elif r_p < pi / 2:
+    r_p += pi
+\end{lstlisting}
+
+\par此段程式碼執行複雜的角度轉換與調整邏輯，但缺乏註解說明為何需要依據寬高比調整角度、為何需要進行角度範圍正規化。這些業務邏輯對於維護者而言難以理解，應添加詳細註解說明座標系轉換規則與角度調整的物理意義。
+
+\section{Primitive Obsession}
+
+\begin{lstlisting}[language=Python, caption=Primitive Obsession]
+# task_manager.py
+task_id: str  # 使用字串作為任務ID
+created_time: float  # 使用浮點數表示時間戳
+
+# tm12_amm.py
+def move_to_pose(self, pose: List[float], ...):  # 使用 List 表示姿態
+def wait_for_arrival(self, target_pose: List[float], tolerance: float = None, ...):
+\end{lstlisting}
+
+\par程式碼過度依賴原始型別，使用\;str\;作為任務識別碼、\;float\;表示時間戳、\;List[float]\;表示機器人姿態，缺乏型別安全與業務語意。應建立專用的值物件，如\;TaskId、Timestamp、Pose\;類別，提供型別檢查、驗證邏輯與相關操作方法，增強程式碼的表達力與安全性。
+
+\section{Message Chains}
+
+\begin{lstlisting}[language=Python, caption=Message Chains]
+# tm12_amm.py - ServiceManager
+self.gripper_set_state = self.node.create_client(
+    SetGripperState, 'arm/gripper/grpr2f85_driver/set_gripper_state',
+    callback_group=self.callback_group
+)
+# 使用時
+self.service_manager.gripper_set_state.call(request)
+
+# yolov10obb_node.py
+self.model = YOLO("/workspaces/AI_Robot_ws/Algorithm_ROS2_pkgs/src/yolov10obb_node/yolov10obb_node/yolov10obb_best.pt")
+\end{lstlisting}
+
+\par程式碼中存在過長的呼叫鏈與硬編碼路徑，違反\;Law of Demeter（最少知識原則）。例如\;self.service\_manager.gripper\_set\_state.call()\;暴露過多內部結構，應在\;ServiceManager\;中提供封裝方法如\;call\_gripper\_service()。模型路徑應從設定檔讀取而非硬編碼，降低耦合度。
+
+\section{Speculative Generality}
+
+\begin{lstlisting}[language=Python, caption=Speculative Generality]
+# data_saver.py
+class DataSaver(ABC):
+    @abstractmethod
+    def save(self, data: Any, filepath: Path) -> bool:
+        pass
+
+class TextSaver(DataSaver):
+    """儲存文字數據"""
+    def save(self, data: str, filepath: Path) -> bool:
+        # ... 實作
+\end{lstlisting}
+
+\par在\;data\_saver.py\;中定義了多個資料儲存器類別（ImageSaver, NumpySaver, TextSaver, CSVSaver），並建立抽象基礎類別\;DataSaver，但實際上這些類別的多型性並未被充分利用，系統中也未見動態切換儲存器的需求。這種過度設計增加了程式碼複雜度，應以\;YAGNI（You Aren't Gonna Need It）原則簡化設計。
+
+\section{違反 Single Responsibility Principle}
+
+\begin{lstlisting}[language=Python, caption=違反 Single Responsibility Principle]
+class ROS2InferenceServiceNodeV2(Node, ABC):
+    def __init__(self, node_name: str):
+        # 處理 ROS 訂閱與發布
+        self._set_subscriber()
+        self._set_publisher()
+        # 處理推理服務
+        self._setup_services()
+        # 處理資料儲存
+        self._setup_storage()
+        # 管理任務
+        self.task_manager = TaskManager()
+\end{lstlisting}
+
+\par\;ROS2InferenceServiceNodeV2\;類別同時負責\;ROS\;通訊、推理服務、資料儲存、任務管理等多項職責，違反單一職責原則。當任一功能需要修改時，都可能影響整個類別。應將資料儲存與任務管理職責分離至獨立的管理器類別，使每個類別只有一個變更理由。
+
+\section{違反 Dependency Inversion Principle}
+
+\begin{lstlisting}[language=Python, caption=違反 Dependency Inversion Principle]
+# yolov10obb_node.py
+from ultralytics import YOLO
+
+class YoloV10OBBInferenceNode(ROS2InferenceServiceNodeV2):
+    def __init__(self, node_name: str = 'yolov10obb_inference_node'):
+        self.model = YOLO("/path/to/model.pt")  # 直接依賴具體實作
+\end{lstlisting}
+
+\par\;YoloV10OBBInferenceNode\;直接依賴\;ultralytics\;的\;YOLO\;具體實作，而非依賴抽象介面。這導致若需要更換推理引擎（如\;TensorRT、ONNX），必須修改節點程式碼。應定義\;ModelInterface\;抽象介面，讓節點依賴抽象而非具體實作，提升系統的可擴展性與可測試性。
+
+\section{違反 Don't Repeat Yourself (DRY)}
+
+\begin{lstlisting}[language=Python, caption=違反 Don't Repeat Yourself (DRY)]
+# tm12_amm.py - ManualController
+def _move_plus_x_diagonal(self):
+    pose = self._get_current_pose()
+    pose[0] += self.config.speed * 0.001 * np.cos(-pi/4)
+    pose[1] += self.config.speed * 0.001 * np.sin(-pi/4)
+    self.robot_controller.move_to_pose(pose)
+
+def _move_minus_x_diagonal(self):
+    pose = self._get_current_pose()
+    pose[0] -= self.config.speed * 0.001 * np.cos(-pi/4)
+    pose[1] -= self.config.speed * 0.001 * np.sin(-pi/4)
+    self.robot_controller.move_to_pose(pose)
+# ... 重複8次類似的移動方法
+\end{lstlisting}
+
+\par\;ManualController\;中的移動方法（\_move\_plus\_x\_diagonal、\_move\_minus\_x\_diagonal\;等）包含大量重複的邏輯結構，僅在移動方向與增減符號上有差異。應抽取共用的移動邏輯至單一方法\;\_move\_in\_direction(dx, dy, dz)，減少程式碼重複，提升可維護性。
+
+\section{違反 Keep It Simple Stupid (KISS)}
+
+\begin{lstlisting}[language=Python, caption=違反 Keep It Simple Stupid (KISS)]
+# yolov10obb_node.py - crop_image
+def crop_image(self, image, crop_params):
+    if isinstance(crop_params, dict) and 'center_crop' in crop_params:
+        h, w = image.shape[:2]
+        crop_w = crop_params['width']
+        crop_h = crop_params['height']
+        offset_x = crop_params.get('offset_x', 0)
+        offset_y = crop_params.get('offset_y', 0)
+        center_x = w // 2
+        center_y = h // 2
+        x = center_x - crop_w // 2 + offset_x
+        y = center_y - crop_h // 2 + offset_y
+        x = max(0, min(x, w - crop_w))
+        y = max(0, min(y, h - crop_h))
+        return image[y:y+crop_h, x:x+crop_w]
+    elif isinstance(crop_params, dict):
+        x, y, w, h = crop_params['x'], crop_params['y'], crop_params['width'], crop_params['height']
+    else:
+        x, y, w, h = crop_params
+    return image[y:y+h, x:x+w]
+\end{lstlisting}
+
+\par\;crop\_image\;方法同時支援三種不同的參數格式（字典含\;center\_crop、字典不含\;center\_crop、序列），過度複雜化介面。應遵循\;KISS\;原則，將不同的裁切邏輯拆分為獨立方法，如\;crop\_center\;與\;crop\_region，或統一使用單一明確的參數格式，降低使用者的認知負擔。
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%   七、結束文件
+%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    %%%%結束中文區
+    \end{CJK*}
+    
+    
+    %%%%結束文件
+    \end{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%

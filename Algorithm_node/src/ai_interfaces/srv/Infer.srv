@@ -1,0 +1,8 @@
+# ai_interfaces/srv/Infer.srv
+# Request (模型的輸入)
+string task_id
+string text_input                    # 文字輸入 (例如，用於 LLM 或文字分類)                                                  # 建議值：'image', 'point_cloud', 'text', 'rgbd_image' (如果圖像包含深度)
+---
+# Response (模型的輸出)
+bool success                                      # 推理是否成功
+float64[] result_pose                                # 將複雜結果序列化為 JSON 字符串 (如偵測框、語義分割結果、文字回覆等)
